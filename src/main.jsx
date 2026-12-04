@@ -43,6 +43,20 @@ const products = [
   { id: 'cloud-pc-rtx-5070', name: 'Cloud PC RTX 5070', folder: 'cloud-pc-rtx-5070', image: 'banner.jfif', desc: 'Conheça o Cloud PC RTX 5070.', tag: 'CLOUD PC', category: 'cloud-pcs-jogos', price: 8.9, available: true },
   { id: 'pc-virtual-rtx-3060', name: 'PC Virtual RTX 3060', folder: 'pc-virtual-rtx-3060', image: 'banner.jfif', desc: 'Conheça o PC Virtual RTX 3060.', tag: 'PC VIRTUAL', category: 'cloud-pcs-jogos', price: 7.59, available: true },
   { id: 'gta-5-lite', name: 'GTA 5 LITE', folder: 'gta-5-lite', image: 'banner.jfif', desc: 'Versão Lite de GTA 5.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 9.99, available: true },
+  { id: 'gta-6', name: 'GTA 6', folder: 'gta6', image: '904af84f-78bf-4bd8-9866-edd5d30a5b71.jfif', desc: 'Produto digital relacionado ao GTA 6.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 14.99, available: true },
+  { id: 'forza-horizon-6', name: 'Forza Horizon 6', folder: 'forza6', image: 'f334851d-8bba-45cf-96b5-d4c4e1205f52.jfif', desc: 'Produto digital relacionado ao Forza Horizon 6.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 7.99, available: true },
+  { id: 'astro-bot-mobile', name: 'Astro Bot Mobile', folder: 'astrobot', image: 'c51fae0f-1038-4968-8b68-662dba5cb374.jfif', desc: 'Produto digital relacionado ao Astro Bot Mobile.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 9.99, available: true },
+  { id: 'up-contas-blox-fruits', name: 'UP de Contas Blox Fruits', folder: 'upcontasbloxfruits', image: '26e0227f-f8e1-435c-bae2-94fb98294279.jfif', desc: 'Serviços de evolução e aprimoramento de contas Blox Fruits. Escolha entre farms, estilos de luta e espadas disponíveis. Cada opção possui seu próprio preço.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', variants: [
+    { group: 'Farms', options: [{ name: 'Beli (a cada 1M)', price: 2.50 }, { name: 'Maestria (a cada 100)', price: 4 }, { name: 'Fragmentos (a cada 1K)', price: 3 }, { name: 'Níveis (a cada 100, até nível 2800)', price: 4 }] },
+    { group: 'Estilos de luta', options: [{ name: 'God Human', price: 20 }, { name: 'Sanguine Art', price: 25 }] },
+    { group: 'Espadas', options: [{ name: 'True Triple Katana', price: 15 }, { name: 'Cursed Dual Katana', price: 10 }, { name: 'Hallow Scythe', price: 15 }, { name: 'Dark Dagger', price: 25 }, { name: 'Shark Anchor', price: 15 }, { name: 'Fox Lamp', price: 13 }, { name: 'Pole (2ª Forma)', price: 13 }, { name: 'Pole (1ª Forma)', price: 7 }, { name: 'Tushita', price: 7 }, { name: 'Rengoku', price: 8 }] },
+  ], available: true },
+  { id: 'conta-blox-fruits', name: 'Conta Blox Fruits', folder: 'contasbloxfruits', image: 'afdd11e4-704d-402c-919e-fe64e904960c.jfif', desc: 'Conta de Blox Fruits. Consulte as características e condições da conta antes da aquisição.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', price: 7.99, available: true },
+  { id: 'pack-otimizacao-mobile', name: 'Pack Otimização Mobile', folder: 'packotimizacoesmobileejogos', image: 'a9260b52-4fc0-42eb-b75c-32e21bd19f9a.jfif', desc: 'Pacote digital de otimização para dispositivos móveis.', tag: 'OTIMIZAÇÃO', category: 'cloud-pcs-jogos', price: 4.99, available: true },
+  { id: 'pack-otimizacao-jogos', name: 'Pack Otimização de Jogos', folder: 'packotimizacoesmobileejogos', image: 'a9260b52-4fc0-42eb-b75c-32e21bd19f9a.jfif', desc: 'Pacote digital de otimização voltado à experiência em jogos.', tag: 'OTIMIZAÇÃO', category: 'cloud-pcs-jogos', price: 4.99, available: true },
+  { id: 'god-level-kitsune', name: 'God + Level Max + Kitsune Ingerida', folder: 'godlevelmaxkitsune', image: '850159ad-8e9d-4c85-a47d-3d84a0a0214d.jfif', desc: 'Pacote de conta Blox Fruits com God, Level Max e Kitsune ingerida.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', price: 19.99, available: true },
+  { id: 'combo-pvp', name: 'Combo PvP', folder: 'combopvp', image: '3298578a-de34-4ee5-a258-a85cc72ac84e.jfif', desc: 'Combo de conteúdo relacionado ao PvP de Blox Fruits.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', price: 14.99, available: true },
+  { id: 'metodo-robux', name: 'Método Robux Grátis', desc: 'Material digital com orientações sobre métodos legítimos de obtenção de Robux.', tag: 'ROBLOX', category: 'cloud-pcs-jogos', price: 2.99, available: true },
 ];
 
 const benefits = [
@@ -53,8 +67,9 @@ const benefits = [
 ];
 
 const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-const paymentWhatsApp = (product) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Já realizei o pagamento do produto ${product.name} no valor de ${money(product.price)}. Segue o comprovante.`)}`;
-const sellerWhatsApp = (product) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Tenho mais dúvidas e gostaria de comprar o produto ${product.name} por ${money(product.price)} diretamente com o vendedor.`)}`;
+const productLabel = (product) => `${product.name}${product.selectedVariant ? ` — ${product.selectedVariant.name}` : ''}`;
+const paymentWhatsApp = (product) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Já realizei o pagamento do produto ${productLabel(product)} no valor de ${money(product.price)}. Segue o comprovante.`)}`;
+const sellerWhatsApp = (product) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá! Tenho mais dúvidas e gostaria de comprar o produto ${productLabel(product)} por ${money(product.price)} diretamente com o vendedor.`)}`;
 const productImage = (product) => {
   const path = product.folder
     ? `/produtos/${product.folder}/${product.image}`
@@ -73,7 +88,8 @@ function App() {
   const [pixCopied, setPixCopied] = useState(false);
   const bestsellerTrack = useRef(null);
   const close = () => setMenu(false);
-  const openPurchase = (product) => { setPixCopied(false); setPurchaseProduct(product); };
+  const openPurchase = (product) => { setPixCopied(false); setPurchaseProduct({ ...product, selectedVariant: product.variants ? null : undefined, price: product.variants ? null : product.price }); };
+  const selectVariant = (variant) => setPurchaseProduct((current) => ({ ...current, selectedVariant: variant, price: variant.price }));
   const copyPixKey = async () => {
     try { await navigator.clipboard.writeText(PIX_KEY); setPixCopied(true); }
     catch { setPixCopied(false); }
@@ -188,7 +204,7 @@ function App() {
 
   const productCard = (product, index) => <article className="product-card reveal visible" style={{ '--delay': `${index * 45}ms` }} key={product.id}>
     <div className="product-image"><img loading="lazy" src={productImage(product)} alt={`Imagem de ${product.name}`} onError={(event) => { event.currentTarget.src = '/identidade/bannersemtexto.jfif'; }}/><span className="product-tag">{product.tag}</span><span className="image-arrow"><ArrowUpRight size={16}/></span></div>
-    <div className="product-info"><div><h3>{product.name}</h3><p>{product.desc}</p></div><div className="product-price-row"><strong>{Number.isFinite(product.price) ? money(product.price) : 'Consulte a loja'}</strong><span className={product.available ? 'availability available' : 'availability'}>{product.available ? 'Disponível' : 'Em breve'}</span></div><button className="product-link" type="button" disabled={!product.available || !Number.isFinite(product.price)} onClick={() => openPurchase(product)}>Comprar <ArrowRight size={14}/></button></div>
+    <div className="product-info"><div><h3>{product.name}</h3><p>{product.desc}</p></div><div className="product-price-row"><strong>{product.variants ? `A partir de ${money(Math.min(...product.variants.flatMap((group) => group.options.map((option) => option.price))))}` : money(product.price)}</strong><span className={product.available ? 'availability available' : 'availability'}>{product.available ? 'Disponível' : 'Em breve'}</span></div><button className="product-link" type="button" disabled={!product.available} onClick={() => openPurchase(product)}>{product.variants ? 'Ver opções' : 'Comprar'} <ArrowRight size={14}/></button></div>
   </article>;
 
   const categoriesWithProducts = categories.map((category) => ({ ...category, items: products.filter((product) => product.category === category.id) }));
@@ -220,11 +236,12 @@ function App() {
     <a className="discord-float" href={discord} target="_blank" rel="noreferrer" aria-label="Acessar Discord da SAN STORE BR"><MessageCircle size={20}/><span>Fale com a loja</span></a>
     {purchaseProduct && <div className="purchase-backdrop" onClick={() => setPurchaseProduct(null)}><section className="purchase-dialog" role="dialog" aria-modal="true" aria-labelledby="purchase-title" onClick={(event) => event.stopPropagation()}>
       <div className="purchase-dialog-header"><div><span className="eyebrow"><span className="eyebrow-mark">SAN STORE BR</span> PAGAMENTO VIA PIX</span><h2 id="purchase-title">Finalize sua <em>compra.</em></h2></div><button className="purchase-close" type="button" aria-label="Fechar janela de compra" onClick={() => setPurchaseProduct(null)}><X size={20}/></button></div>
-      <div className="purchase-product"><img src={productImage(purchaseProduct)} alt=""/><div><span>PRODUTO</span><strong>{purchaseProduct.name}</strong></div><div className="purchase-price"><span>VALOR</span><strong>{money(purchaseProduct.price)}</strong></div></div>
+      <div className="purchase-product"><img src={productImage(purchaseProduct)} alt=""/><div><span>PRODUTO</span><strong>{purchaseProduct.name}</strong></div><div className="purchase-price"><span>VALOR</span><strong>{Number.isFinite(purchaseProduct.price) ? money(purchaseProduct.price) : 'Selecione uma opção'}</strong></div></div>
+      {purchaseProduct.variants && <div className="variant-groups">{purchaseProduct.variants.map((group) => <fieldset className="variant-group" key={group.group}><legend>{group.group}</legend><div className="variant-options">{group.options.map((option) => { const selected = purchaseProduct.selectedVariant?.name === option.name; return <button type="button" key={option.name} className={`variant-option ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={() => selectVariant(option)}><span>{option.name}</span><strong>{money(option.price)}</strong></button>; })}</div></fieldset>)}</div>}
       <div className="pix-key-box"><div><span>CHAVE PIX</span><strong>{PIX_KEY}</strong></div><button type="button" onClick={copyPixKey}>{pixCopied ? 'Chave copiada' : 'Copiar chave'}</button></div>
       <p className="receipt-notice" role="note"><MessageCircle size={18}/> Ap&oacute;s o pagamento, anexe o comprovante na conversa do WhatsApp antes de enviar a mensagem.</p>
-      <a className="purchase-action payment-confirmation" href={paymentWhatsApp(purchaseProduct)} target="_blank" rel="noreferrer">J&aacute; paguei {purchaseProduct.name} — {money(purchaseProduct.price)}; enviar comprovante <ArrowUpRight size={17}/></a>
-      <a className="purchase-action seller-question" href={sellerWhatsApp(purchaseProduct)} target="_blank" rel="noreferrer">Tenho d&uacute;vidas e quero comprar {purchaseProduct.name} por {money(purchaseProduct.price)} direto com o vendedor <ArrowUpRight size={17}/></a>
+      <a className="purchase-action payment-confirmation" aria-disabled={!Number.isFinite(purchaseProduct.price)} href={Number.isFinite(purchaseProduct.price) ? paymentWhatsApp(purchaseProduct) : undefined} onClick={(event) => { if (!Number.isFinite(purchaseProduct.price)) event.preventDefault(); }} target="_blank" rel="noreferrer">J&aacute; paguei {productLabel(purchaseProduct)}{Number.isFinite(purchaseProduct.price) ? ` — ${money(purchaseProduct.price)}; enviar comprovante` : ' — selecione uma opção'} <ArrowUpRight size={17}/></a>
+      <a className="purchase-action seller-question" aria-disabled={!Number.isFinite(purchaseProduct.price)} href={Number.isFinite(purchaseProduct.price) ? sellerWhatsApp(purchaseProduct) : undefined} onClick={(event) => { if (!Number.isFinite(purchaseProduct.price)) event.preventDefault(); }} target="_blank" rel="noreferrer">Tenho d&uacute;vidas e quero comprar {productLabel(purchaseProduct)}{Number.isFinite(purchaseProduct.price) ? ` por ${money(purchaseProduct.price)} direto com o vendedor` : ' — selecione uma opção'} <ArrowUpRight size={17}/></a>
     </section></div>}
   </>;
 }
