@@ -42,6 +42,9 @@ const products = [
   { id: 'ff-2022', name: 'FF 2022', folder: 'FF-2022', image: 'banner.webp', desc: 'Produto digital para Free Fire Mobile.', tag: 'MOBILE', category: 'xit-ff-mobile', price: 8.99, available: true },
   { id: 'cloud-pc-rtx-5070', name: 'Cloud PC RTX 5070', folder: 'cloud-pc-rtx-5070', image: 'banner.jfif', desc: 'Conheça o Cloud PC RTX 5070.', tag: 'CLOUD PC', category: 'cloud-pcs-jogos', price: 8.9, available: true },
   { id: 'pc-virtual-rtx-3060', name: 'PC Virtual RTX 3060', folder: 'pc-virtual-rtx-3060', image: 'banner.jfif', desc: 'Conheça o PC Virtual RTX 3060.', tag: 'PC VIRTUAL', category: 'cloud-pcs-jogos', price: 7.59, available: true },
+  { id: 'pc-moonlight', name: 'PC Moonlight', folder: 'pcmoonlight', image: '8e10211c-1986-44dc-8ae0-ee58e429e34b.jfif', desc: 'Acesso ao PC Moonlight. Escolha a duração ou o plano desejado.', tag: 'CLOUD PC', category: 'cloud-pcs-jogos', variants: [
+    { group: 'Planos disponíveis', options: [{ name: '1 hora', price: 12.99 }, { name: 'Mensal Basic', price: 79.99 }, { name: 'Mensal Premium', price: 129.99 }] },
+  ], available: true },
   { id: 'gta-5-lite', name: 'GTA 5 LITE', folder: 'gta-5-lite', image: 'banner.jfif', desc: 'Versão Lite de GTA 5.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 9.99, available: true },
   { id: 'gta-6', name: 'GTA 6', folder: 'gta6', image: '904af84f-78bf-4bd8-9866-edd5d30a5b71.jfif', desc: 'Produto digital relacionado ao GTA 6.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 14.99, available: true },
   { id: 'forza-horizon-6', name: 'Forza Horizon 6', folder: 'forza6', image: 'f334851d-8bba-45cf-96b5-d4c4e1205f52.jfif', desc: 'Produto digital relacionado ao Forza Horizon 6.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 7.99, available: true },
