@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Gamepad2, Headset, UsersRound, MessageCircle, Clock3, Sparkles, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import './style.css';
@@ -10,56 +10,40 @@ const PIX_KEY = 'ab3f0dbd-0485-45b5-aec5-80ea5ae4bb9e';
 const supportWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Preciso de suporte humano da SAN Store BR.')}`;
 
 const categories = [
-  { id: 'tudo-2-reais', name: 'Tudo 2 Reais', icon: 'R$2' },
-  { id: 'tudo-5-reais', name: 'Tudo 5 Reais', icon: 'R$5' },
-  { id: 'combos', name: 'Combos', icon: '×' },
-  { id: 'b0nc0s-f3k3s', name: 'Bancos F4k3s', icon: '◈' },
-  { id: 'xit-ff-mobile', name: 'Free Fire / Xits', icon: '◎' },
-  { id: 'cloud-pcs-jogos', name: 'Cloud PCs e Jogos', icon: '⌘' },
+  { id: 'pcs-virtuais', name: 'PCs Virtuais', icon: '&#8984;' },
+  { id: 'jogos', name: 'Jogos', icon: '&#127918;' },
+  { id: 'planos', name: 'Planos', icon: '&#9719;' },
+  { id: 'free-fire', name: 'Free Fire', icon: '&#9678;' },
+  { id: 'blox-fruits', name: 'Blox Fruits', icon: '&#9672;' },
 ];
 
 const products = [
-  { id: 'roblox-lite', name: 'Roblox lite', folder: 'roblox-lite', image: 'banner.jfif', desc: 'Produto digital Roblox Lite.', tag: 'GAME', category: 'tudo-2-reais', price: 1.99, available: true },
-  { id: 'painel-seguidores', name: 'Painel seguidores', image: 'identidade/bannersemtexto.jfif', desc: 'Painel seguidores.', tag: 'DIGITAL', category: 'tudo-2-reais', price: 1.99, available: true },
-  { id: 'gerador-cpf', name: 'Gerador de CPF', folder: 'geradores', image: 'banner.jfif', desc: 'Gerador de CPF.', tag: 'FERRAMENTAS', category: 'tudo-2-reais', price: 1.99, available: true },
-  { id: 'gerador-cartao-credito', name: 'Gerador Cartão de Crédito', folder: 'geradores', image: 'banner.jfif', desc: 'Gerador Cartão de Crédito.', tag: 'FERRAMENTAS', category: 'tudo-2-reais', price: 1.99, available: true },
-  { id: 'netflix-premium', name: 'Netflix Premium', folder: 'netflix', image: 'bannernetflix.jfif', desc: 'Netflix Premium.', tag: 'DIGITAL', category: 'tudo-5-reais', price: 4.99, available: true },
-  { id: 'xbox-ultimo-30-dias', name: 'Xbox Premium', folder: 'xbox', image: 'banner.jfif', desc: 'Xbox Premium.', tag: 'GAME', category: 'tudo-5-reais', price: 4.99, available: true },
-  { id: 'gerador-email', name: 'Gerador de email', folder: 'geradores', image: 'banner.jfif', desc: 'Gerador de email.', tag: 'FERRAMENTAS', category: 'tudo-5-reais', price: 4.89, available: true },
-  { id: 'combo-xits-ff', name: 'Combo Xits Ff', folder: 'xit-ff-mobile', image: 'banner.jfif', desc: 'Combo Xits para Free Fire.', tag: 'COMBO', category: 'combos', price: 7.99, available: true },
-  { id: 'combo-cursos', name: 'Combo cursos', image: 'identidade/bannersemtexto.jfif', desc: 'Combo cursos.', tag: 'COMBO', category: 'combos', price: 4.99, available: true },
-  { id: 'combo-otimizacoes', name: 'Combo otimizações', folder: 'pack-otimizacoes', image: 'banner.jfif', desc: 'Combo otimizações.', tag: 'COMBO', category: 'combos', price: 2.99, available: true },
-  { id: 'combo-revenda', name: 'Combo revenda', image: 'identidade/bannersemtexto.jfif', desc: 'Combo para revenda.', tag: 'COMBO', category: 'combos', price: 7.99, available: true },
-  { id: 'combo-10k-videos-virais', name: 'Combo 10k vídeos virais', folder: 'pack-virais', image: 'banner.jfif', desc: 'Combo de 10 mil vídeos virais.', tag: 'COMBO', category: 'combos', price: 12.99, available: true },
-  { id: 'combo-tutoriais', name: 'Combo tutoriais', image: 'identidade/bannersemtexto.jfif', desc: 'Combo tutoriais.', tag: 'COMBO', category: 'combos', price: 4.99, available: true },
-  { id: 'n0b4nk-f0k3', name: 'N0b4nk f0k3', folder: 'bancos', image: 'banner.jfif', desc: 'Produto digital conforme catálogo da loja.', tag: 'DIGITAL', category: 'b0nc0s-f3k3s', price: 2, available: true },
-  { id: 'pagbank-f4k3', name: 'Pagbank F4K3', folder: 'bancos', image: 'banner.jfif', desc: 'Produto digital conforme catálogo da loja.', tag: 'DIGITAL', category: 'b0nc0s-f3k3s', price: 2, available: true },
-  { id: 'm3rcado-p4g0-fake', name: 'M3rcado p4g0 fake', folder: 'bancos', image: 'banner.jfif', desc: 'Produto digital conforme catálogo da loja.', tag: 'DIGITAL', category: 'b0nc0s-f3k3s', price: 2, available: true },
-  { id: 'ger4d0r-d3-b0l3t0s-f4k3', name: 'Ger4d0r d3 b0l3t0s F4k3', folder: 'bancos', image: 'banner.jfif', desc: 'Produto digital conforme catálogo da loja.', tag: 'DIGITAL', category: 'b0nc0s-f3k3s', price: 2, available: true },
-  { id: 'xit-disfarcado-premium', name: 'Xit disfarçado premium', folder: 'xit-ff-mobile', image: 'banner.jfif', desc: 'Produto digital para Free Fire Mobile.', tag: 'MOBILE', category: 'xit-ff-mobile', price: 5.99, available: true },
-  { id: 'proxy-premium', name: 'Proxy premium', folder: 'xit-ff-mobile', image: 'banner.jfif', desc: 'Produto digital para Free Fire Mobile.', tag: 'MOBILE', category: 'xit-ff-mobile', price: 5.99, available: true },
-  { id: 'yellow-aimbot', name: 'Yellow aimbot', folder: 'xit-ff-mobile', image: 'banner.jfif', desc: 'Produto digital para Free Fire Mobile.', tag: 'MOBILE', category: 'xit-ff-mobile', price: 6.99, available: true },
-  { id: 'ff-2022', name: 'FF 2022', folder: 'FF-2022', image: 'banner.webp', desc: 'Produto digital para Free Fire Mobile.', tag: 'MOBILE', category: 'xit-ff-mobile', price: 8.99, available: true },
-  { id: 'cloud-pc-rtx-5070', name: 'Cloud PC RTX 5070', folder: 'cloud-pc-rtx-5070', image: 'banner.jfif', desc: 'Conheça o Cloud PC RTX 5070.', tag: 'CLOUD PC', category: 'cloud-pcs-jogos', price: 8.9, available: true },
-  { id: 'pc-virtual-rtx-3060', name: 'PC Virtual RTX 3060', folder: 'pc-virtual-rtx-3060', image: 'banner.jfif', desc: 'Conheça o PC Virtual RTX 3060.', tag: 'PC VIRTUAL', category: 'cloud-pcs-jogos', price: 7.59, available: true },
-  { id: 'pc-moonlight', name: 'PC Moonlight', folder: 'pcmoonlight', image: '8e10211c-1986-44dc-8ae0-ee58e429e34b.jfif', desc: 'Acesso ao PC Moonlight. Escolha a duração ou o plano desejado.', tag: 'CLOUD PC', category: 'cloud-pcs-jogos', variants: [
+  { id: 'netflix-premium', name: 'Netflix', folder: 'netflix', image: 'bannernetflix.jfif', desc: 'Netflix Premium.', tag: 'DIGITAL', category: 'planos', price: 8.99, available: true },
+  { id: 'xbox-ultimo-30-dias', name: 'Xbox Ultimate', folder: 'xbox', image: 'banner.jfif', desc: 'Xbox Premium.', tag: 'GAME', category: 'planos', price: 4.99, available: true },
+  { id: 'fortnite-external-private-cheat', name: 'Fortnite External Private Cheat', folder: 'fortniteexternal', image: 'banner.jfif', desc: 'Aguardando validação.', tag: 'JOGO', category: 'jogos', variants: [{ group: 'Duração', options: [{ name: '1 dia', price: 55 }, { name: '3 dias', price: 90 }, { name: '7 dias', price: 172.75 }, { name: '30 dias', price: 350 }] }], available: true },
+  { id: 'ff-2019', name: 'Free Fire 2019', folder: 'FF-2019', image: 'banner.jfif', desc: 'Produto digital para Free Fire.', tag: 'MOBILE', category: 'free-fire', price: 7.99, available: true },
+  { id: 'ff-2022', name: 'Free Fire 2022', folder: 'FF-2022', image: 'banner.jfif', desc: 'Produto digital para Free Fire Mobile.', tag: 'MOBILE', category: 'free-fire', price: 9.99, available: true },
+  { id: 'ffh4x-safe', name: 'FFH4X SAFE', folder: 'ffh4xsafe', image: 'banner.jfif', desc: 'FFH4X SAFE.', tag: 'MOBILE', category: 'free-fire', variants: [{ group: 'Duração', options: [{ name: '1 dia', price: 25.90 }, { name: '3 dias', price: 30.90 }, { name: '7 dias', price: 27.90 }, { name: '30 dias', price: 60.90 }, { name: 'Permanente', price: 300.90 }] }], available: true },
+  { id: 'bypass-iphone', name: 'BYPASS IPHONE', folder: 'bypassiphone', image: 'banner.jfif', desc: 'BYPASS IPHONE.', tag: 'MOBILE', category: 'free-fire', variants: [{ group: 'Duração', options: [{ name: '1 dia', price: 25.90 }, { name: '3 dias', price: 30.90 }, { name: '7 dias', price: 27.90 }, { name: '30 dias', price: 50.90 }] }], available: true },
+  { id: 'cloud-pc-rtx-5070', name: 'PC RTX 5070', folder: 'cloud-pc-rtx-5070', image: 'banner.jfif', desc: 'Conheça o Cloud PC RTX 5070.', tag: 'CLOUD PC', category: 'pcs-virtuais', price: 8.99, available: true },
+  { id: 'pc-virtual-rtx-3060', name: 'PC RTX 3060', folder: 'pc-virtual-rtx-3060', image: 'banner.jfif', desc: 'Conheça o PC Virtual RTX 3060.', tag: 'PC VIRTUAL', category: 'pcs-virtuais', price: 7.99, available: true },
+  { id: 'pc-para-fivem', name: 'PC para FiveM', folder: 'cloud-pc-rtx-5070', image: 'banner.jfif', desc: 'PC para FiveM.', tag: 'CLOUD PC', category: 'pcs-virtuais', price: 10.99, available: true },
+  { id: 'pc-moonlight', name: 'PC Moonlight', folder: 'pcmoonlight', image: '8e10211c-1986-44dc-8ae0-ee58e429e34b.jfif', desc: 'Acesso ao PC Moonlight. Escolha a duração ou o plano desejado.', tag: 'CLOUD PC', category: 'pcs-virtuais', variants: [
     { group: 'Planos disponíveis', options: [{ name: '1 hora', price: 12.99 }, { name: 'Mensal Basic', price: 79.99 }, { name: 'Mensal Premium', price: 129.99 }] },
   ], available: true },
-  { id: 'gta-5-lite', name: 'GTA 5 LITE', folder: 'gta-5-lite', image: 'banner.jfif', desc: 'Versão Lite de GTA 5.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 9.99, available: true },
-  { id: 'gta-6', name: 'GTA 6', folder: 'gta6', image: '904af84f-78bf-4bd8-9866-edd5d30a5b71.jfif', desc: 'Produto digital relacionado ao GTA 6.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 14.99, available: true },
-  { id: 'forza-horizon-6', name: 'Forza Horizon 6', folder: 'forza6', image: 'f334851d-8bba-45cf-96b5-d4c4e1205f52.jfif', desc: 'Produto digital relacionado ao Forza Horizon 6.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 7.99, available: true },
-  { id: 'astro-bot-mobile', name: 'Astro Bot Mobile', folder: 'astrobot', image: 'c51fae0f-1038-4968-8b68-662dba5cb374.jfif', desc: 'Produto digital relacionado ao Astro Bot Mobile.', tag: 'GAME', category: 'cloud-pcs-jogos', price: 9.99, available: true },
-  { id: 'up-contas-blox-fruits', name: 'UP de Contas Blox Fruits', folder: 'upcontasbloxfruits', image: '26e0227f-f8e1-435c-bae2-94fb98294279.jfif', desc: 'Serviços de evolução e aprimoramento de contas Blox Fruits. Escolha entre farms, estilos de luta e espadas disponíveis. Cada opção possui seu próprio preço.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', variants: [
+  { id: 'gta-5-lite', name: 'GTA 5 LITE', folder: 'gta-5-lite', image: 'banner.jfif', desc: 'Versão Lite de GTA 5.', tag: 'GAME', category: 'jogos', price: 9.99, available: true },
+  { id: 'gta-6', name: 'GTA 6', folder: 'gta6', image: '904af84f-78bf-4bd8-9866-edd5d30a5b71.jfif', desc: 'Produto digital relacionado ao GTA 6.', tag: 'GAME', category: 'jogos', price: 14.99, available: true },
+  { id: 'forza-horizon-6', name: 'Forza Horizon 6', folder: 'forza6', image: 'f334851d-8bba-45cf-96b5-d4c4e1205f52.jfif', desc: 'Produto digital relacionado ao Forza Horizon 6.', tag: 'GAME', category: 'jogos', price: 7.99, available: true },
+  { id: 'astro-bot-mobile', name: 'Astro Bot Mobile', folder: 'astrobot', image: 'c51fae0f-1038-4968-8b68-662dba5cb374.jfif', desc: 'Produto digital relacionado ao Astro Bot Mobile.', tag: 'GAME', category: 'jogos', price: 9.99, available: true },
+  { id: 'up-contas-blox-fruits', name: 'UP de Contas Blox Fruits', folder: 'upcontasbloxfruits', image: '26e0227f-f8e1-435c-bae2-94fb98294279.jfif', desc: 'Serviços de evolução e aprimoramento de contas Blox Fruits. Escolha entre farms, estilos de luta e espadas disponíveis. Cada opção possui seu próprio preço.', tag: 'BLOX FRUITS', category: 'blox-fruits', variants: [
     { group: 'Farms', options: [{ name: 'Beli (a cada 1M)', price: 2.50 }, { name: 'Maestria (a cada 100)', price: 4 }, { name: 'Fragmentos (a cada 1K)', price: 3 }, { name: 'Níveis (a cada 100, até nível 2800)', price: 4 }] },
     { group: 'Estilos de luta', options: [{ name: 'God Human', price: 20 }, { name: 'Sanguine Art', price: 25 }] },
     { group: 'Espadas', options: [{ name: 'True Triple Katana', price: 15 }, { name: 'Cursed Dual Katana', price: 10 }, { name: 'Hallow Scythe', price: 15 }, { name: 'Dark Dagger', price: 25 }, { name: 'Shark Anchor', price: 15 }, { name: 'Fox Lamp', price: 13 }, { name: 'Pole (2ª Forma)', price: 13 }, { name: 'Pole (1ª Forma)', price: 7 }, { name: 'Tushita', price: 7 }, { name: 'Rengoku', price: 8 }] },
   ], available: true },
-  { id: 'conta-blox-fruits', name: 'Conta Blox Fruits', folder: 'contasbloxfruits', image: 'afdd11e4-704d-402c-919e-fe64e904960c.jfif', desc: 'Conta de Blox Fruits. Consulte as características e condições da conta antes da aquisição.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', price: 7.99, available: true },
-  { id: 'pack-otimizacao-mobile', name: 'Pack Otimização Mobile', folder: 'packotimizacoesmobileejogos', image: 'a9260b52-4fc0-42eb-b75c-32e21bd19f9a.jfif', desc: 'Pacote digital de otimização para dispositivos móveis.', tag: 'OTIMIZAÇÃO', category: 'cloud-pcs-jogos', price: 4.99, available: true },
-  { id: 'pack-otimizacao-jogos', name: 'Pack Otimização de Jogos', folder: 'packotimizacoesmobileejogos', image: 'a9260b52-4fc0-42eb-b75c-32e21bd19f9a.jfif', desc: 'Pacote digital de otimização voltado à experiência em jogos.', tag: 'OTIMIZAÇÃO', category: 'cloud-pcs-jogos', price: 4.99, available: true },
-  { id: 'god-level-kitsune', name: 'God + Level Max + Kitsune Ingerida', folder: 'godlevelmaxkitsune', image: '850159ad-8e9d-4c85-a47d-3d84a0a0214d.jfif', desc: 'Pacote de conta Blox Fruits com God, Level Max e Kitsune ingerida.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', price: 19.99, available: true },
-  { id: 'combo-pvp', name: 'Combo PvP', folder: 'combopvp', image: '3298578a-de34-4ee5-a258-a85cc72ac84e.jfif', desc: 'Combo de conteúdo relacionado ao PvP de Blox Fruits.', tag: 'BLOX FRUITS', category: 'cloud-pcs-jogos', price: 14.99, available: true },
-  { id: 'metodo-robux', name: 'Método Robux Grátis', desc: 'Material digital com orientações sobre métodos legítimos de obtenção de Robux.', tag: 'ROBLOX', category: 'cloud-pcs-jogos', price: 2.99, available: true },
+  { id: 'conta-blox-fruits', name: 'Conta Blox Fruits', folder: 'contasbloxfruits', image: 'afdd11e4-704d-402c-919e-fe64e904960c.jfif', desc: 'Conta de Blox Fruits. Consulte as características e condições da conta antes da aquisição.', tag: 'BLOX FRUITS', category: 'blox-fruits', price: 7.99, available: true },
+  { id: 'god-level-kitsune', name: 'God + Level Max + Kitsune Ingerida', folder: 'godlevelmaxkitsune', image: '850159ad-8e9d-4c85-a47d-3d84a0a0214d.jfif', desc: 'Pacote de conta Blox Fruits com God, Level Max e Kitsune ingerida.', tag: 'BLOX FRUITS', category: 'blox-fruits', price: 19.99, available: true },
+  { id: 'combo-pvp', name: 'Combo PvP', folder: 'combopvp', image: '3298578a-de34-4ee5-a258-a85cc72ac84e.jfif', desc: 'Combo de conteúdo relacionado ao PvP de Blox Fruits.', tag: 'BLOX FRUITS', category: 'blox-fruits', price: 14.99, available: true },
+  { id: 'script-blox-fruits', name: 'Script Blox Fruits', folder: 'upcontasbloxfruits', image: '26e0227f-f8e1-435c-bae2-94fb98294279.jfif', desc: 'Script Blox Fruits.', tag: 'BLOX FRUITS', category: 'blox-fruits', price: 5.99, available: true },
 ];
 
 const benefits = [
@@ -77,10 +61,7 @@ const productImage = (product) => {
   const path = product.folder
     ? `/produtos/${product.folder}/${product.image}`
     : `/${product.image}`;
-  return product.category === 'b0nc0s-f3k3s'
-    || ['gta-5-lite', 'cloud-pc-rtx-5070', 'pc-virtual-rtx-3060', 'netflix-premium', 'xbox-ultimo-30-dias'].includes(product.id)
-    ? `${path}?v=20261103-2`
-    : path;
+  return path;
 };
 
 function App() {
@@ -89,6 +70,7 @@ function App() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [purchaseProduct, setPurchaseProduct] = useState(null);
   const [pixCopied, setPixCopied] = useState(false);
+  const [pendingFeaturedProduct, setPendingFeaturedProduct] = useState(null);
   const bestsellerTrack = useRef(null);
   const close = () => setMenu(false);
   const openPurchase = (product) => { setPixCopied(false); setPurchaseProduct({ ...product, selectedVariant: product.variants ? null : undefined, price: product.variants ? null : product.price }); };
@@ -97,11 +79,24 @@ function App() {
     try { await navigator.clipboard.writeText(PIX_KEY); setPixCopied(true); }
     catch { setPixCopied(false); }
   };
-  const showCategory = (id) => {
+  const showCategory = (id, productId) => {
     setActiveCategory(id);
     close();
-    window.setTimeout(() => document.querySelector('#resultado-categoria')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+    setPendingFeaturedProduct(productId ? { categoryId: id, productId } : null);
   };
+
+  useLayoutEffect(() => {
+    if (!pendingFeaturedProduct || activeCategory !== pendingFeaturedProduct.categoryId) return;
+    const { productId } = pendingFeaturedProduct;
+    const target = document.getElementById(`product-${productId}`);
+    if (!target) return;
+    document.querySelector('#catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('product-highlight');
+    const timer = window.setTimeout(() => target.classList.remove('product-highlight'), 1800);
+    setPendingFeaturedProduct(null);
+    return () => window.clearTimeout(timer);
+  }, [activeCategory, pendingFeaturedProduct]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -205,13 +200,13 @@ function App() {
 
   const moveBestsellers = (direction) => bestsellerTrack.current?.scrollBy({ left: direction * bestsellerTrack.current.clientWidth * 0.78, behavior: 'smooth' });
 
-  const productCard = (product, index) => <article className="product-card reveal visible" style={{ '--delay': `${index * 45}ms` }} key={product.id}>
+  const productCard = (product, index) => <article id={`product-${product.id}`} className="product-card reveal visible" style={{ '--delay': `${index * 45}ms` }} key={product.id}>
     <div className="product-image"><img loading="lazy" src={productImage(product)} alt={`Imagem de ${product.name}`} onError={(event) => { event.currentTarget.src = '/identidade/bannersemtexto.jfif'; }}/><span className="product-tag">{product.tag}</span><span className="image-arrow"><ArrowUpRight size={16}/></span></div>
     <div className="product-info"><div><h3>{product.name}</h3><p>{product.desc}</p></div><div className="product-price-row"><strong>{product.variants ? `A partir de ${money(Math.min(...product.variants.flatMap((group) => group.options.map((option) => option.price))))}` : money(product.price)}</strong><span className={product.available ? 'availability available' : 'availability'}>{product.available ? 'Disponível' : 'Em breve'}</span></div><button className="product-link" type="button" disabled={!product.available} onClick={() => openPurchase(product)}>{product.variants ? 'Ver opções' : 'Comprar'} <ArrowRight size={14}/></button></div>
   </article>;
 
   const categoriesWithProducts = categories.map((category) => ({ ...category, items: products.filter((product) => product.category === category.id) }));
-  const featured = ['pc-virtual-rtx-3060', 'gta-5-lite', 'gta-6', 'netflix-premium', 'xbox-ultimo-30-dias'].map((id) => products.find((product) => product.id === id)).filter(Boolean);
+  const featured = ['pc-virtual-rtx-3060', 'gta-5-lite', 'gta-6', 'netflix-premium', 'xbox-ultimo-30-dias', 'astro-bot-mobile', 'forza-horizon-6', 'cloud-pc-rtx-5070'].map((id) => products.find((product) => product.id === id)).filter(Boolean);
   const selectedProducts = activeCategory === 'all' ? [] : products.filter((product) => product.category === activeCategory);
 
   return <>
@@ -223,7 +218,7 @@ function App() {
     </div></header>
     <main>
       <section id="inicio" className="hero"><div className="hero-grid wrap"><div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> LOJA DIGITAL • COMUNIDADE GAMER</div><h1>SUA LOJA DIGITAL<br/>DE <em>CONFIANÇA.</em></h1><p>Games, PCs virtuais e produtos digitais para a sua comunidade. Encontre sua próxima novidade na SAN Store BR.</p><div className="hero-actions"><a className="btn primary" href="#categorias">Explorar categorias <ArrowRight size={17}/></a><a className="btn secondary" href={discord} target="_blank" rel="noreferrer">Fale com a loja <ArrowUpRight size={17}/></a></div><div className="hero-note"><span className="note-line"/> Atendimento pelo Discord</div></div><div className="hero-art"><div className="art-glow"/><img className="mascot" src="/identidade/bannersemtexto.jfif" alt="Mascote Tio Patinhas da SAN STORE BR"/><div className="art-caption"><span>SAN STORE BR</span><span>PRODUTOS DIGITAIS</span></div><div className="art-mark">SAN<br/><b>STORE</b></div></div></div><a className="scroll-cue" href="#categorias" aria-label="Explorar categorias"><ArrowDown size={16}/><span>ROLE PARA EXPLORAR</span></a><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/></section>
-      <section id="destaques" className="section featured"><div className="wrap"><div className="section-head reveal"><div><div className="eyebrow"><span className="eyebrow-mark">01</span> SELEÇÃO SAN STORE</div><h2>MAIS <em>VENDIDOS</em></h2></div><div className="carousel-controls"><span>Deslize para explorar</span><button aria-label="Anterior" onClick={() => moveBestsellers(-1)}><ChevronLeft size={18}/></button><button aria-label="Próximo" onClick={() => moveBestsellers(1)}><ChevronRight size={18}/></button></div></div><div className="featured-grid bestseller-track" ref={bestsellerTrack} aria-label="Produtos mais vendidos">{featured.map((product, i) => <article className={`featured-card featured-${i % 2 === 0 ? 'gta' : 'cloud'} reveal visible`} key={product.id}><img src={productImage(product)} alt={`Imagem de ${product.name}`}/><div className="featured-shade"/><div className="featured-content"><span className="featured-kicker">MAIS VENDIDO</span><h3>{product.name}</h3><p>{product.desc}</p><button onClick={() => showCategory(product.category)} className="btn primary">Explorar produto <ArrowRight size={16}/></button></div></article>)}</div></div></section>
+      <section id="destaques" className="section featured"><div className="wrap"><div className="section-head reveal"><div><div className="eyebrow"><span className="eyebrow-mark">01</span> SELEÇÃO SAN STORE</div><h2>MAIS <em>VENDIDOS</em></h2></div><div className="carousel-controls"><span>Deslize para explorar</span><button aria-label="Anterior" onClick={() => moveBestsellers(-1)}><ChevronLeft size={18}/></button><button aria-label="Próximo" onClick={() => moveBestsellers(1)}><ChevronRight size={18}/></button></div></div><div className="featured-grid bestseller-track" ref={bestsellerTrack} aria-label="Produtos mais vendidos">{featured.map((product, i) => <article className={`featured-card featured-${i % 2 === 0 ? 'gta' : 'cloud'} reveal visible`} key={product.id}><img src={productImage(product)} alt={`Imagem de ${product.name}`}/><div className="featured-shade"/><div className="featured-content"><span className="featured-kicker">MAIS VENDIDO</span><h3>{product.name}</h3><p>{product.desc}</p><button onClick={() => showCategory(product.category, product.id)} className="btn primary">Explorar produto <ArrowRight size={16}/></button></div></article>)}</div></div></section>
       <section id="catalogo" className="section catalog"><div className="wrap">
         <div className="section-head reveal"><div><div className="eyebrow"><span className="eyebrow-mark">02</span> SAN STORE BR</div><h2>ESCOLHA UMA <em>CATEGORIA.</em></h2></div><p>Selecione uma categoria. Os produtos aparecem aqui para voc&ecirc; consultar pelo WhatsApp.</p></div>
         <nav id="categorias" className="category-cards category-menu" aria-label="Escolha uma categoria">{categoriesWithProducts.map((category) => <button className={`category-card ${activeCategory === category.id ? 'selected' : ''}`} key={category.id} aria-pressed={activeCategory === category.id} onClick={() => showCategory(category.id)}><span className="category-art"><img src={category.items[0] ? productImage(category.items[0]) : '/identidade/bannersemtexto.jfif'} alt=""/><span className="category-art-shade"/><span className="category-icon">{category.icon}</span><span className="category-count">{category.items.length} PRODUTOS</span></span><span className="category-card-title">{category.name}<ChevronRight size={17}/></span></button>)}</nav>

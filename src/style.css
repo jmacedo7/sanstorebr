@@ -218,3 +218,5 @@ body{background:#fff;color:#202126}
 .variant-option:hover,.variant-option.selected{border-color:#159447;background:#1594470e;box-shadow:inset 0 0 0 1px #159447;color:#116d37}
 .purchase-action[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 @media(max-width:560px){.variant-options{grid-template-columns:1fr}.variant-option{min-height:42px}}
+
+.product-card.product-highlight{outline:3px solid #d92332;outline-offset:3px;scroll-margin-top:100px}
