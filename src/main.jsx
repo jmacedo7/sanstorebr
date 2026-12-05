@@ -19,8 +19,8 @@ const categories = [
 
 const products = [
   { id: 'netflix-premium', name: 'Netflix', folder: 'netflix', image: 'bannernetflix.jfif', desc: 'Netflix Premium.', tag: 'DIGITAL', category: 'planos', price: 8.99, available: true },
-  { id: 'xbox-ultimo-30-dias', name: 'Xbox Ultimate', folder: 'xbox', image: 'banner.jfif', desc: 'Xbox Premium.', tag: 'GAME', category: 'planos', price: 4.99, available: true },
-  { id: 'fortnite-external-private-cheat', name: 'Fortnite External Private Cheat', folder: 'fortniteexternal', image: 'banner.jfif', desc: 'Aguardando validação.', tag: 'JOGO', category: 'jogos', variants: [{ group: 'Duração', options: [{ name: '1 dia', price: 55 }, { name: '3 dias', price: 90 }, { name: '7 dias', price: 172.75 }, { name: '30 dias', price: 350 }] }], available: true },
+  { id: 'xbox-ultimo-30-dias', name: 'Xbox Ultimate', folder: 'xbox', image: 'banner.jfif', desc: 'Xbox Premium.', tag: 'GAME', category: 'planos', price: 6.99, available: true },
+  { id: 'fortnite-external-private-cheat', name: 'Fortnite External Private Cheat', folder: 'fortniteexternal', image: 'banner.jfif', desc: 'Fortnite External Private Cheat', tag: 'JOGO', category: 'jogos', variants: [{ group: 'Duração', options: [{ name: '1 dia', price: 55 }, { name: '3 dias', price: 90 }, { name: '7 dias', price: 172.75 }, { name: '30 dias', price: 350 }] }], available: true },
   { id: 'ff-2019', name: 'Free Fire 2019', folder: 'FF-2019', image: 'banner.jfif', desc: 'Produto digital para Free Fire.', tag: 'MOBILE', category: 'free-fire', price: 7.99, available: true },
   { id: 'ff-2022', name: 'Free Fire 2022', folder: 'FF-2022', image: 'banner.jfif', desc: 'Produto digital para Free Fire Mobile.', tag: 'MOBILE', category: 'free-fire', price: 9.99, available: true },
   { id: 'ffh4x-safe', name: 'FFH4X SAFE', folder: 'ffh4xsafe', image: 'banner.jfif', desc: 'FFH4X SAFE.', tag: 'MOBILE', category: 'free-fire', variants: [{ group: 'Duração', options: [{ name: '1 dia', price: 25.90 }, { name: '3 dias', price: 30.90 }, { name: '7 dias', price: 27.90 }, { name: '30 dias', price: 60.90 }, { name: 'Permanente', price: 300.90 }] }], available: true },
