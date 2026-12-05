@@ -220,3 +220,5 @@ body{background:#fff;color:#202126}
 @media(max-width:560px){.variant-options{grid-template-columns:1fr}.variant-option{min-height:42px}}
 
 .product-card.product-highlight{outline:3px solid #d92332;outline-offset:3px;scroll-margin-top:100px}
+
+.featured-cta{display:flex;justify-content:center;margin-top:28px}
