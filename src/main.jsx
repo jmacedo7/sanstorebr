@@ -36,7 +36,6 @@ const products = [
   { id: 'gta-5-lite', name: 'GTA 5 LITE', folder: 'gta-5-lite', image: 'bannernovogta.jfif', desc: 'Versão Lite de GTA 5.', tag: 'GAME', category: 'jogos', price: 9.99, available: true },
   { id: 'gta-6', name: 'GTA 6', folder: 'gta6', image: '904af84f-78bf-4bd8-9866-edd5d30a5b71.jfif', desc: 'Produto digital relacionado ao GTA 6.', tag: 'GAME', category: 'jogos', price: 14.99, available: true },
   { id: 'forza-horizon-6', name: 'Forza Horizon 6', folder: 'forza6', image: 'f334851d-8bba-45cf-96b5-d4c4e1205f52.jfif', desc: 'Produto digital relacionado ao Forza Horizon 6.', tag: 'GAME', category: 'jogos', price: 7.99, available: true },
-  { id: 'astro-bot-mobile', name: 'Astro Bot Mobile', folder: 'astrobot', image: 'c51fae0f-1038-4968-8b68-662dba5cb374.jfif', desc: 'Produto digital relacionado ao Astro Bot Mobile.', tag: 'GAME', category: 'jogos', price: 9.99, available: true },
   { id: 'up-contas-blox-fruits', name: 'UP de Contas Blox Fruits', folder: 'upcontasbloxfruits', image: '26e0227f-f8e1-435c-bae2-94fb98294279.jfif', desc: 'Serviços de evolução e aprimoramento de contas Blox Fruits. Escolha entre farms, estilos de luta e espadas disponíveis. Cada opção possui seu próprio preço.', tag: 'BLOX FRUITS', category: 'blox-fruits', variants: [
     { group: 'Farms', options: [{ name: 'Beli (a cada 1M)', price: 2.50 }, { name: 'Maestria (a cada 100)', price: 4 }, { name: 'Fragmentos (a cada 1K)', price: 3 }, { name: 'Níveis (a cada 100, até nível 2800)', price: 4 }] },
     { group: 'Estilos de luta', options: [{ name: 'God Human', price: 20 }, { name: 'Sanguine Art', price: 25 }] },
@@ -208,7 +207,7 @@ function App() {
   </article>;
 
   const categoriesWithProducts = categories.map((category) => ({ ...category, items: products.filter((product) => product.category === category.id) }));
-  const featured = ['pc-virtual-rtx-3060', 'gta-5-lite', 'gta-6', 'netflix-premium', 'xbox-ultimo-30-dias', 'astro-bot-mobile', 'forza-horizon-6', 'cloud-pc-rtx-5070'].map((id) => products.find((product) => product.id === id)).filter(Boolean);
+  const featured = ['pc-virtual-rtx-3060', 'gta-5-lite', 'gta-6', 'netflix-premium', 'xbox-ultimo-30-dias', 'forza-horizon-6', 'cloud-pc-rtx-5070'].map((id) => products.find((product) => product.id === id)).filter(Boolean);
   const selectedProducts = activeCategory === 'all' ? [] : products.filter((product) => product.category === activeCategory);
 
   return <>
