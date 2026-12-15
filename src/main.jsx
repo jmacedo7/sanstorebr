@@ -33,7 +33,7 @@ const products = [
   { id: 'pc-moonlight', name: 'PC Moonlight', folder: 'pcmoonlight', image: '8e10211c-1986-44dc-8ae0-ee58e429e34b.jfif', desc: 'Acesso ao PC Moonlight. Escolha a duração ou o plano desejado.', tag: 'CLOUD PC', category: 'pcs-virtuais', variants: [
     { group: 'Planos disponíveis', options: [{ name: '1 hora', price: 12.99 }, { name: 'Mensal Basic', price: 79.99 }, { name: 'Mensal Premium', price: 129.99 }] },
   ], available: true },
-  { id: 'gta-5-lite', name: 'GTA 5 LITE', folder: 'gta-5-lite', image: 'banner.jfif', desc: 'Versão Lite de GTA 5.', tag: 'GAME', category: 'jogos', price: 9.99, available: true },
+  { id: 'gta-5-lite', name: 'GTA 5 LITE', folder: 'gta-5-lite', image: 'bannernovogta.jfif', desc: 'Versão Lite de GTA 5.', tag: 'GAME', category: 'jogos', price: 9.99, available: true },
   { id: 'gta-6', name: 'GTA 6', folder: 'gta6', image: '904af84f-78bf-4bd8-9866-edd5d30a5b71.jfif', desc: 'Produto digital relacionado ao GTA 6.', tag: 'GAME', category: 'jogos', price: 14.99, available: true },
   { id: 'forza-horizon-6', name: 'Forza Horizon 6', folder: 'forza6', image: 'f334851d-8bba-45cf-96b5-d4c4e1205f52.jfif', desc: 'Produto digital relacionado ao Forza Horizon 6.', tag: 'GAME', category: 'jogos', price: 7.99, available: true },
   { id: 'astro-bot-mobile', name: 'Astro Bot Mobile', folder: 'astrobot', image: 'c51fae0f-1038-4968-8b68-662dba5cb374.jfif', desc: 'Produto digital relacionado ao Astro Bot Mobile.', tag: 'GAME', category: 'jogos', price: 9.99, available: true },
@@ -63,7 +63,7 @@ const productImage = (product) => {
   const path = product.folder
     ? `/produtos/${product.folder}/${product.image}`
     : `/${product.image}`;
-  return path;
+  return product.id === 'gta-5-lite' ? `${path}?v=20261214-2` : path;
 };
 
 function App() {

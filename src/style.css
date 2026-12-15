@@ -222,6 +222,8 @@ body{background:#fff;color:#202126}
 .product-card.product-highlight{outline:3px solid #d92332;outline-offset:3px;scroll-margin-top:100px}
 
 .featured-cta{display:flex;justify-content:center;margin-top:28px}
+.hero-art .mascot{width:min(100%,540px);height:auto;aspect-ratio:734/341;object-fit:cover;object-position:center;border-radius:24px;filter:drop-shadow(0 20px 42px #0008)}
+@media(max-width:640px){.hero-art .mascot{width:100%;height:auto;aspect-ratio:734/341;border-radius:18px}}
 .product-image img{object-position:center center}
 .bestseller-track .featured-card>img{object-position:center center}
 .hero-actions .btn,.nav-cta,.featured-cta .btn,.product-link,.back-to-shelves{border-radius:999px}
